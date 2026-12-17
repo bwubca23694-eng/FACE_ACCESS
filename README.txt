@@ -1,55 +1,251 @@
-FACE ACCESS CONTROL  -  local web app
-=====================================
+# 🔐 Face Access Control System
 
-START:  double-click start_access.bat
-        (first run: creates .venv, installs dependencies, downloads the face model;
-         needs internet and a few minutes. Later runs start in seconds.)
-        Your browser opens http://localhost:8765. Close the black window to stop.
+**A Python-powered facial recognition-based access control system with a real-time web interface.**
 
-FIRST USE
-  1. Open the "Users" tab, type a name, click "Capture 5 photos".
-  2. Open the "Access" tab. You should see ACCESS GRANTED - <name>.
-  3. Test with someone else (or a photo of a stranger held to the camera): ACCESS DENIED.
-  4. After a granted result the screen turns translucent green with a tick, the name and
-     "Access granted", then a demo "BRAINWARE UNIVERSITY - Student Portal" screen opens.
-     "Sign out" returns to the camera (step away and look again to open it a second time).
-     Denied shows translucent red with a cross and "Access denied".
-  5. The "Log" tab (and access_log.csv) records each granted/denied event. Tick rows and use
-     "Delete selected", click x on a row, or "Clear all".
+Face Access Control is a local web application that uses facial recognition to identify enrolled users and simulate an access control experience. It features webcam-based face detection, user enrollment, access verification, live feedback, and event logging.
 
-FOLDERS
-  known/<name>/*.jpg   enrolled photos (the Users tab manages these; you may also drop photos in
-                       by hand and press "Rescan known/ folder")
-  test_data/           put LFW / CelebA / FaceScrub images here for testing ONLY
-  static/              web interface (index.html, style.css, app.js)
-  app.py, engine.py    server and face-matching code
-  requirements.txt     pinned dependency ranges (installed into .venv)
+> 🎓 Developed as a demonstration project at **Brainware University**.
 
-DO
-  - Use clear, front-facing, well-lit photos; 3-5 per person.
-  - Test false accepts/rejects in your own lighting before relying on it.
-DO NOT
-  - Put LFW / CelebA / FaceScrub folders inside known/ (strangers would be granted access).
-  - Connect a physical door-lock relay before that testing. A face match on a webcam can be
-    fooled by a photo or video of a person: this is a convenience system, not a security lock.
-  - Also install "opencv-python" in .venv; DeepFace brings its own OpenCV build and two copies conflict.
+---
 
-TUNING (optional environment variables, set before launching)
-  FACE_THRESHOLD   cosine distance, default 0.50. Lower = stricter (fewer false accepts).
-  FACE_DETECTOR    default "opencv". "yunet" is more robust to angle/lighting if you want to try it.
-  FACE_MIN_PX      minimum face width in pixels, default 80 (ask people to move closer if smaller).
-  FACE_PORT        default 8765.
+## ✨ Features
 
-RESET
-  Delete the .venv folder to force a clean reinstall of all dependencies.
+- **Facial Recognition:** Identify enrolled individuals through a webcam.
+- **User Enrollment:** Register users by capturing five facial photographs.
+- **Real-Time Access Verification:** Display Access Granted or Access Denied results.
+- **Interactive Dashboard:** Modern web interface with Users, Access, and Log tabs.
+- **Visual Access Feedback:** Translucent green success screen with a tick and red denial screen with a cross.
+- **Student Portal Simulation:** Automatically displays a demo Brainware University Student Portal after successful authentication.
+- **Access History:** Record granted and denied events in `access_log.csv`.
+- **Log Management:** Delete individual entries, select multiple records, or clear the complete log.
+- **Local Execution:** Runs on your computer through a local web server.
 
-IF NOTHING HAPPENS
-  The black console window prints progress: [1/3] [2/3] [3/3] then READY. Wait for READY on the first run.
-  - Window closes at once / "Python not found": install Python 3.12 from python.org (tick "Add to PATH").
-  - Stuck on "Getting ready": the first run downloads the face model (~40 MB) from GitHub; needs internet.
-  - "DLL load failed": install the Microsoft Visual C++ Redistributable (x64), https://aka.ms/vs/17/release/vc_redist.x64.exe
-  - "Nobody is enrolled yet": open Users, type your name, click "Capture 5 photos".
-  - "Camera is blocked": click the camera icon in the address bar and Allow; close Zoom/Teams/other camera apps.
-  - "Move closer": the face must be at least ~80 px wide in the picture; sit about an arm's length away.
-  - Always "Looking for a face": face the camera straight on with light in front of you, not behind.
-  If it still fails, copy the last lines of the console window and send them to me.
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Backend development |
+| DeepFace | Facial recognition |
+| OpenCV | Image and camera processing |
+| HTML, CSS, JavaScript | Frontend interface |
+| CSV | Access event logging |
+| Flask / Local Web Server | Web application backend |
+
+---
+
+## 📁 Project Structure
+
+```text
+face-access/
+│
+├── known/
+│   └── <person_name>/
+│       └── *.jpg
+│
+├── test_data/
+│   └── Testing images only
+│
+├── static/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── app.py
+├── engine.py
+├── requirements.txt
+├── README.md
+└── start_access.bat
+```
+
+**Folder description:**
+
+- `known/` – Stores enrolled users' facial photographs.
+- `test_data/` – Contains external datasets for testing.
+- `static/` – Contains the frontend interface.
+- `app.py` – Runs the web application and server.
+- `engine.py` – Handles facial recognition and matching.
+- `requirements.txt` – Contains pinned Python dependency ranges.
+- `start_access.bat` – Automates environment setup and application startup.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+
+- Windows computer
+- Python 3.12
+- Webcam
+- Internet connection (required during initial setup)
+- Git (optional, for cloning the repository)
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/bwubca23667-sketch/face-access.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd face-access
+```
+
+### 3. Launch the Application
+
+Double-click:
+
+```text
+start_access.bat
+```
+
+Alternatively, run it from the VS Code terminal:
+
+```powershell
+.\start_access.bat
+```
+
+**First-time setup automatically:**
+
+1. Creates a Python virtual environment (`.venv`).
+2. Installs the required dependencies.
+3. Downloads the facial recognition model.
+4. Starts the local web server.
+5. Opens the application in your default browser.
+
+The first launch may take several minutes. Subsequent launches should be much faster.
+
+### 4. Open the Application
+
+Once the console displays `READY`, open:
+
+**http://localhost:8765**
+
+Keep the console window open while using the application. Close it to stop the server.
+
+---
+
+## 📸 How to Use
+
+### Step 1 – Register a User
+
+1. Open the **Users** tab.
+2. Enter the person's name.
+3. Click **Capture 5 photos**.
+4. The captured photographs are saved in the `known/` directory.
+
+You can also manually add photographs to the appropriate folder and click **Rescan known/ folder**.
+
+### Step 2 – Verify Identity
+
+1. Navigate to the **Access** tab.
+2. Look directly at the webcam.
+3. The system compares your face with enrolled users.
+
+### Step 3 – View Access Results
+
+**Successful recognition:**
+
+- Displays ACCESS GRANTED.
+- Shows the enrolled user's name.
+- Displays a translucent green screen with a tick.
+- Opens a simulated **BRAINWARE UNIVERSITY – Student Portal**.
+
+**Unsuccessful recognition:**
+
+- Displays ACCESS DENIED.
+- Shows a translucent red screen with a cross.
+
+Use **Sign out** to return to the camera and test again.
+
+### Step 4 – Monitor Access Logs
+
+Open the **Log** tab to view recorded access events.
+
+Available management options:
+
+- Delete selected records.
+- Remove an individual entry.
+- Clear all records.
+
+The application also maintains an `access_log.csv` file.
+
+---
+
+## ⚙️ Configuration (Optional)
+
+The application supports environment variables for recognition tuning.
+
+| Variable | Default | Description |
+|---|---|---|
+| `FACE_THRESHOLD` | `0.50` | Cosine distance threshold. Lower values make matching stricter. |
+| `FACE_DETECTOR` | `opencv` | Face detection backend. |
+| `FACE_MIN_PX` | `80` | Minimum face width in pixels. |
+| `FACE_PORT` | `8765` | Local web server port. |
+
+**Detector options:** The default detector is `opencv`. You can experiment with `yunet` for alternative face detection.
+
+---
+
+## ⚠️ Important Security Considerations
+
+This project is designed for educational and demonstration purposes.
+
+- Do not place LFW, CelebA, or FaceScrub datasets inside `known/`. Doing so may cause strangers to be treated as enrolled users.
+- Keep enrolled facial photographs private.
+- Use clear, front-facing, well-lit photographs.
+- Test false acceptance and false rejection rates in your own environment.
+- Do not connect a physical door-lock relay before extensive security testing.
+- Webcam-based facial recognition can be fooled by photographs or videos. This application does not provide reliable liveness detection or enterprise-grade access security.
+
+**This is a demonstration system, not a production-ready security solution.**
+
+---
+
+## 🔧 Troubleshooting
+
+| Problem | Possible Solution |
+|---|---|
+| Python not found | Install Python 3.12 and enable Add Python to PATH. |
+| Application stuck on Getting ready | Check your internet connection. The first launch downloads a model of approximately 40 MB. |
+| DLL load failed | Install the Microsoft Visual C++ Redistributable (x64). |
+| Nobody is enrolled yet | Register a user through the Users tab. |
+| Camera is blocked | Allow camera access in your browser and close other camera applications. |
+| Move closer | Ensure your face is at least approximately 80 pixels wide. |
+| Always Looking for a face | Face the camera directly with adequate lighting in front of you. |
+
+**Microsoft Visual C++ Redistributable:**
+
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+### Clean Installation
+
+If the application encounters dependency-related problems, delete the `.venv` directory and run `start_access.bat` again.
+
+For unresolved issues, check the console output and review the final error messages.
+
+---
+
+## 🎯 Project Objective
+
+The objective of this project is to demonstrate how facial recognition technology can be integrated into a local web-based access control system.
+
+It explores computer vision, biometric identification, backend development, frontend interaction, and access event management through a single application.
+
+---
+
+## 👨‍💻 Developer
+
+**Aditya Mondal**
+
+BCA – Brainware University
+
+GitHub: https://github.com/bwubca23667-sketch
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Built for learning, experimentation, and exploring the possibilities of computer vision.**
